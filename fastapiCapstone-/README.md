@@ -38,6 +38,16 @@ Run the standalone CRUD demo with a temporary SQLite database:
 python examples/sqlite_crud_demo.py
 ```
 
+## Logging
+
+Application events are JSON lines; Uvicorn startup and access logs remain plain text. A request completion event includes fields such as `event`, `level`, `timestamp`, `request_id`, `method`, `path`, `status_code`, and `duration_ms`. Device events also include `device_id`.
+
+`request_id` correlates events from one HTTP request; `device_id` identifies a device across requests. Clients can supply an `X-Request-ID` containing 1-64 letters, digits, underscores, or hyphens; otherwise the application generates one. The response includes the accepted ID.
+
+INFO records normal workflows and request completions, WARNING records handled domain errors, and ERROR records unexpected exceptions with a sanitized stack trace. Logs exclude request bodies and query strings.
+
+Structured logs mask known sensitive top-level field names as a last-resort safety net. Developers must still avoid logging whole request bodies, personal data, and nested sensitive structures; nested values and sensitive content in otherwise safe fields are not redacted.
+
 ## Endpoints
 
 - `POST /devices` registers a device and returns `201`.

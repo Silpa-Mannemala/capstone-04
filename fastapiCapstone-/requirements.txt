@@ -3,3 +3,5 @@ uvicorn[standard]
 pydantic
 pytest
 SQLAlchemy>=2,<3
+structlog
+httpx
