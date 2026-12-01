@@ -17,21 +17,21 @@ router = APIRouter(prefix="/devices", tags=["devices"])
 )
 def register_device(
 	device: DeviceCreate,
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> DeviceResponse:
 	return service.register(device)
 
 
 @router.get("", response_model=list[DeviceResponse])
 def list_devices(
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> list[DeviceResponse]:
 	return service.list()
 
 
 @router.get("/summary", response_model=DeviceSummary)
 def get_device_summary(
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> DeviceSummary:
 	return service.get_device_summary()
 
@@ -43,7 +43,7 @@ def get_device_summary(
 )
 def get_device(
 	device_id: str,
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> DeviceResponse:
 	return service.get_device(device_id)
 
@@ -54,7 +54,7 @@ def get_device(
 )
 async def probe_device(
 	device_id: str,
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> dict[str, str | bool]:
 	service.get_device(device_id)
 	return await simulate_device_probe(device_id)
@@ -68,6 +68,6 @@ async def probe_device(
 def update_device_status(
 	device_id: str,
 	status_update: StatusUpdate,
-	service: DeviceService = Depends(get_device_service),
+	service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> DeviceResponse:
 	return service.update_status(device_id, status_update)
